@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #F8FAFC;
+    color: #0F172A;
+  }
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-76px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes steamFloat {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.9);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-48px) translateX(6px) scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes dripFall {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(44px);
+    opacity: 0;
+  }
+}
+
+@keyframes streamDash {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bottleSqueeze {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1);
+  }
+  30% {
+    transform: scaleX(0.91) scaleY(1.03);
+  }
+  60% {
+    transform: scaleX(0.94) scaleY(1.02);
+  }
+}
+
+@keyframes filterPaperPress {
+  0% {
+    transform: translateY(-28px);
+  }
+  28% {
+    transform: translateY(4px);
+  }
+  48% {
+    transform: translateY(-10px);
+  }
+  72% {
+    transform: translateY(5px);
+  }
+  100% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes moistureAbsorb {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  45% {
+    opacity: 0.65;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes crystalSparkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.animate-bubble {
+  animation: bubbleRise 1.3s ease-in infinite;
+}
+
+.animate-steam {
+  animation: steamFloat 2.1s ease-out infinite;
+}
+
+.animate-drip {
+  animation: dripFall 0.95s ease-in infinite;
+}
+
+.animate-stream {
+  stroke-dasharray: 6 6;
+  animation: streamDash 0.45s linear infinite;
+}
+
+.animate-squeeze {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bottleSqueeze 1.4s ease-in-out infinite;
+}
+
+.animate-paper-press {
+  animation: filterPaperPress 2.2s ease-in-out forwards;
+}
+
+.animate-moisture-absorb {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: moistureAbsorb 2.1s ease-out forwards;
+}
+
+.animate-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: crystalSparkle 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bubble,
+  .animate-steam,
+  .animate-drip,
+  .animate-stream,
+  .animate-squeeze,
+  .animate-paper-press,
+  .animate-moisture-absorb,
+  .animate-sparkle {
+    animation: none;
+  }
+}

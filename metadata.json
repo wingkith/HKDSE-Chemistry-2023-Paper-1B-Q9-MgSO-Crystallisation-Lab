@@ -1,0 +1,6 @@
+{
+  "name": "MgSO4 Crystallisation Lab — HKDSE 2023 Q9",
+  "description": "Bilingual interactive virtual chemistry laboratory and HKDSE 2023 Q9 5-mark writing trainer for preparing magnesium sulphate crystals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
